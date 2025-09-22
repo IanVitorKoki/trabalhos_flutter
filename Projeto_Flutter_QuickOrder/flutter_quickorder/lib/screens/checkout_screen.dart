@@ -1,24 +1,33 @@
 import 'package:flutter/material.dart';
 import '../widgets/app_bar_simple.dart';
+import '../routes.dart';
 
-class CheckoutScreen extends StatelessWidget {
+class CheckoutScreen extends StatefulWidget {
+  @override
+  State<CheckoutScreen> createState() => _CheckoutScreenState();
+}
+
+class _CheckoutScreenState extends State<CheckoutScreen> {
+  String method = 'card';
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: simpleAppBar('Checkout'),
       body: Padding(
-        padding: EdgeInsets.all(12),
+        padding: const EdgeInsets.all(12),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Endereço de entrega', style: TextStyle(fontWeight: FontWeight.bold)),
-            SizedBox(height: 8),
-            TextField(decoration: InputDecoration(labelText: 'Rua, número, complemento')),
-            SizedBox(height: 12),
-            Text('Forma de pagamento', style: TextStyle(fontWeight: FontWeight.bold)),
-            RadioListTile(value: 'card', groupValue: 'card', onChanged: (_) {}, title: Text('Cartão de crédito')),
-            RadioListTile(value: 'pix', groupValue: 'card', onChanged: (_) {}, title: Text('PIX')),
-            Spacer(),
-            SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => Navigator.pushNamed(context, '/rating'), child: Text('Confirmar pagamento')))
+            const Text('Endereço de entrega', style: TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            const TextField(decoration: InputDecoration(hintText: 'Rua, número, complemento')),
+            const SizedBox(height: 12),
+            const Text('Forma de pagamento', style: TextStyle(fontWeight: FontWeight.bold)),
+            RadioListTile(value: 'card', groupValue: method, onChanged: (v) => setState(() => method = v.toString()), title: const Text('Cartão de crédito')),
+            RadioListTile(value: 'pix', groupValue: method, onChanged: (v) => setState(() => method = v.toString()), title: const Text('PIX')),
+            const Spacer(),
+            SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () => Navigator.pushNamed(context, '/rating'), child: const Text('Confirmar pagamento')))
           ],
         ),
       ),

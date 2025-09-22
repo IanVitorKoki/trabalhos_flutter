@@ -7,18 +7,18 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: simpleAppBar('Perfil'),
       body: Padding(
-        padding: EdgeInsets.all(12),
+        padding: const EdgeInsets.all(12),
         child: Column(
           children: [
-            CircleAvatar(radius: 44, child: Icon(Icons.person, size: 44)),
-            SizedBox(height: 12),
-            Text('João da Silva', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            SizedBox(height: 12),
-            ListTile(title: Text('Meus pedidos'), trailing: Icon(Icons.chevron_right)),
-            ListTile(title: Text('Endereços'), trailing: Icon(Icons.chevron_right)),
-            ListTile(title: Text('Formas de pagamento'), trailing: Icon(Icons.chevron_right)),
-            Spacer(),
-            SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () {}, child: Text('Sair')))
+            CircleAvatar(radius: 44, backgroundColor: const Color(0xFF4A90E2), child: Image.asset('assets/images/logo.png', width: 36, height: 36)),
+            const SizedBox(height: 12),
+            const Text('João da Silva', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 12),
+            const ListTile(title: Text('Meus pedidos'), trailing: Icon(Icons.chevron_right)),
+            const ListTile(title: Text('Endereços'), trailing: Icon(Icons.chevron_right)),
+            const ListTile(title: Text('Formas de pagamento'), trailing: Icon(Icons.chevron_right)),
+            const Spacer(),
+            SizedBox(width: double.infinity, child: ElevatedButton(onPressed: () {}, child: const Text('Sair')))
           ],
         ),
       ),

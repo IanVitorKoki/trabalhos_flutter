@@ -1,7 +1,7 @@
 name: flutter_quickorder
-description: Projeto de telas - QuickOrder (versão com navegação)
+description: Projeto de telas - QuickOrder (versão com navegação + Minimalista Clean)
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 environment:
   sdk: '>=2.18.0 <4.0.0'
 
@@ -9,6 +9,7 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.2
+  google_fonts: ^6.2.1
 
 flutter:
   uses-material-design: true

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/app_bar_simple.dart';
+import '../widgets/app_input.dart';
+import '../widgets/app_button.dart';
 import '../routes.dart';
 
 class SignupScreen extends StatelessWidget {
@@ -8,24 +10,25 @@ class SignupScreen extends StatelessWidget {
     return Scaffold(
       appBar: simpleAppBar('Cadastro'),
       body: Padding(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: SingleChildScrollView(
           child: Column(
-            children: [
-              TextField(decoration: InputDecoration(labelText: 'Nome')),
+            children: const [
+              AppInput(hint: 'Nome', icon: Icons.person),
               SizedBox(height: 12),
-              TextField(decoration: InputDecoration(labelText: 'Email')),
+              AppInput(hint: 'Email', icon: Icons.email),
               SizedBox(height: 12),
-              TextField(decoration: InputDecoration(labelText: 'Telefone')),
+              AppInput(hint: 'Telefone', icon: Icons.phone),
               SizedBox(height: 12),
-              TextField(decoration: InputDecoration(labelText: 'Senha'), obscureText: true),
+              AppInput(hint: 'Senha', icon: Icons.lock, obscure: true),
               SizedBox(height: 20),
-              ElevatedButton(onPressed: () {
-                Navigator.pushReplacementNamed(context, Routes.home);
-              }, child: Text('Registrar'))
             ],
           ),
         ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: AppButton(label: 'Registrar', onPressed: () => Navigator.pushReplacementNamed(context, Routes.home)),
       ),
     );
   }

@@ -12,8 +12,8 @@ class HomeScreen extends StatelessWidget {
       body: Column(
         children: [
           Padding(
-            padding: EdgeInsets.all(12),
-            child: TextField(decoration: InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Buscar restaurantes')),
+            padding: const EdgeInsets.all(12),
+            child: TextField(decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Buscar restaurantes')),
           ),
           Expanded(
             child: ListView.builder(
@@ -28,7 +28,7 @@ class HomeScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => Navigator.pushNamed(context, Routes.cart),
-        child: Icon(Icons.shopping_cart),
+        child: const Icon(Icons.shopping_cart),
       ),
     );
   }

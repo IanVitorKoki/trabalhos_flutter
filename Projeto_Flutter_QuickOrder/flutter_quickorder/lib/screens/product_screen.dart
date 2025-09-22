@@ -12,20 +12,23 @@ class ProductScreen extends StatelessWidget {
     return Scaffold(
       appBar: simpleAppBar(product.name),
       body: Padding(
-        padding: EdgeInsets.all(12),
+        padding: const EdgeInsets.all(12),
         child: Column(
           children: [
-            Image.asset(product.image, width: double.infinity, height: 200, fit: BoxFit.cover),
-            SizedBox(height: 12),
-            Text(product.name, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            SizedBox(height: 8),
-            Text(product.description),
-            SizedBox(height: 12),
-            Text('R\$ ${product.price.toStringAsFixed(2)}', style: TextStyle(fontSize: 18)),
-            Spacer(),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Image.asset(product.image, width: double.infinity, height: 220, fit: BoxFit.cover),
+            ),
+            const SizedBox(height: 12),
+            Text(product.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Text(product.description, textAlign: TextAlign.center),
+            const SizedBox(height: 12),
+            Text('R\$ ${product.price.toStringAsFixed(2)}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            const Spacer(),
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(onPressed: () => Navigator.pushNamed(context, Routes.cart), child: Text('Adicionar ao carrinho')),
+              child: ElevatedButton(onPressed: () => Navigator.pushNamed(context, Routes.cart), child: const Text('Adicionar ao carrinho')),
             )
           ],
         ),

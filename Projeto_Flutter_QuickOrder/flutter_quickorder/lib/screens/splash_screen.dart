@@ -1,27 +1,46 @@
 import 'package:flutter/material.dart';
-import '../widgets/app_bar_simple.dart';
 import '../routes.dart';
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fade;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+    _fade = CurvedAnimation(parent: _controller, curve: Curves.easeIn);
+    _controller.forward();
+    Future.delayed(const Duration(milliseconds: 1100), () {
+      if (mounted) Navigator.pushReplacementNamed(context, Routes.home);
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        alignment: Alignment.center,
-        padding: EdgeInsets.all(24),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            FlutterLogo(size: 120),
-            SizedBox(height: 24),
-            Text('QuickOrder', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-            SizedBox(height: 8),
-            Text('Peça sua refeição favorita em poucos toques', textAlign: TextAlign.center),
-            SizedBox(height: 24),
-            ElevatedButton(onPressed: () {
-              Navigator.pushReplacementNamed(context, Routes.home);
-            }, child: Text('Entrar no app (demo)'))
-          ],
+      body: Center(
+        child: FadeTransition(
+          opacity: _fade,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset('assets/images/logo.png', width: 96, height: 96),
+              const SizedBox(height: 16),
+              Text('QuickOrder', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            ],
+          ),
         ),
       ),
     );
